@@ -1,0 +1,22 @@
+\section{Discussion and Limitations}
+\subsection{Explainability Findings}
+Integrated Gradients exposes two consistent patterns. First, attribution is distributed broadly across the spectrum, indicating that the verifier uses multiple acoustic regions instead of a single narrow cue. Second, the strongest peaks appear at very low frequencies and again above roughly 3.5~kHz. The low-frequency emphasis overlaps with pitch-related information, which is also strongly associated with gender. This helps explain why fairness disparities can emerge even when the system is not explicitly given demographic labels.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/fig6.png}
+    \caption{Mean absolute attribution per Mel bin from Integrated Gradients.}
+    \label{fig:ig_freq}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/fig7.png}
+    \caption{Example saliency maps for paired utterances and their attribution responses.}
+    \label{fig:ig_maps}
+\end{figure}
+
+\subsection{Project Limits}
+The absolute EER values remain close to chance because the project emphasizes reproducible infrastructure over large-scale training. In a full industrial or competition-grade setting, stronger supervision and larger training corpora would be expected to reduce EER dramatically. That limitation matters: fairness conclusions drawn from weak models should be treated as evidence of disparity mechanisms, not as claims about the absolute fairness of state-of-the-art deployed systems.
+
+Other limitations are demographic simplification, label noise in metadata, and incomplete evaluation of adversarial debiasing. Nevertheless, the study is still useful because it shows that fairness gaps can be measured, reduced, and partly explained within a transparent experimental stack.

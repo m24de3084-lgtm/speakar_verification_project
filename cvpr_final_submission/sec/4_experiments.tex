@@ -1,0 +1,28 @@
+\section{Experimental Setup}
+\subsection{Dataset and Protocol}
+Evaluation uses the standard VoxCeleb1 verification list, resulting in 5{,}000 trials in our project configuration, with 2{,}493 genuine pairs and 2{,}507 impostor pairs. The demographic split is imbalanced, with male speakers dominating the set and only a small non-native subset available for nationality analysis.
+
+\begin{table}[t]
+    \centering
+    \caption{Dataset statistics used throughout the experiments.}
+    \label{tab:dataset}
+    \resizebox{\linewidth}{!}{%
+    \begin{tabular}{lcc}
+        \toprule
+        Metric & Value & Notes \\
+        \midrule
+        Total trials & 5,000 & Standard VoxCeleb1 list \\
+        Genuine pairs & 2,493 & Same-speaker pairs \\
+        Impostor pairs & 2,507 & Different-speaker pairs \\
+        Male utterances & 3,575 & 71.5\% of trials \\
+        Female utterances & 1,425 & 28.5\% of trials \\
+        Non-native utterances & 780 & Minority nationality split \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+\subsection{Models and Training}
+The x-vector TDNN contains 4.67M parameters and serves as the strongest learned baseline in our study. Training uses synthetic `train.csv` generation when real training audio is unavailable, allowing the full pipeline to remain executable in constrained environments. This design decision lowers raw accuracy but preserves end-to-end reproducibility for comparative analysis.
+
+\subsection{Robustness and Implementation}
+Robustness is tested with MUSAN additive noise, room impulse response convolution, and speed perturbation. The implementation is modular Python code organized across 14 source files with 34 unit tests. This reproducibility emphasis is important because fairness claims are only useful when evaluation procedures can be rerun and audited.

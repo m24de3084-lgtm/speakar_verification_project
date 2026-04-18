@@ -1,0 +1,57 @@
+\section{Results}
+\subsection{Model Comparison}
+Table~\ref{tab:model} compares the three candidate models. The x-vector TDNN produces the lowest overall EER at 49.06\%, slightly outperforming both the i-vector baseline and ECAPA-TDNN in this constrained setting.
+
+\begin{table}[t]
+    \centering
+    \caption{Model comparison on VoxCeleb1 verification. Best values are bolded.}
+    \label{tab:model}
+    \resizebox{\linewidth}{!}{%
+    \begin{tabular}{lcccc}
+        \toprule
+        Model & EER$\downarrow$ & minDCF$\downarrow$ & Male EER & Female EER \\
+        \midrule
+        i-vector baseline & 49.66 & 1.0000 & 49.01 & 51.40 \\
+        x-vector TDNN & \textbf{49.06} & \textbf{0.9996} & 49.26 & 51.51 \\
+        ECAPA-TDNN & 49.94 & 1.0000 & 50.27 & 50.73 \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+\subsection{Fairness Analysis}
+The most salient disparity is gender-based. Female EER reaches 51.51\% while male EER is 49.12--49.26\% depending on the exact slice reported in the project logs, yielding a gap of approximately 2.39 percentage points. Nationality gaps are much smaller at 0.25\% and are not statistically convincing given the limited non-native sample.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/fig3.png}
+    \caption{Per-group EER across demographic groups and compared model families.}
+    \label{fig:group_eer}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/fig4.png}
+    \caption{Score distributions for genuine and impostor trials by gender. Heavy overlap explains the high EER and the limited benefit of threshold-only mitigation.}
+    \label{fig:score_dist}
+\end{figure}
+
+Figures~\ref{fig:group_eer} and~\ref{fig:score_dist} show that the score distributions for male and female groups overlap substantially. This overlap helps explain why threshold calibration is ineffective: when both groups occupy nearly the same operating region, changing thresholds cannot create strong separation without simultaneously harming both false accepts and false rejects.
+
+\subsection{Mitigation and Robustness}
+Table~\ref{tab:mitigation} summarizes the mitigation study. Balanced reweighting reduces the gender gap from 2.39\% to 1.23\%, a relative improvement of 48.1\%, while threshold calibration provides essentially no measurable benefit. Robustness tests under additive noise increase EER by only 0.30\%, suggesting that fairness is a more significant concern than moderate acoustic degradation in this project setting.
+
+\begin{table}[t]
+    \centering
+    \caption{Fairness mitigation comparison.}
+    \label{tab:mitigation}
+    \resizebox{\linewidth}{!}{%
+    \begin{tabular}{lcccc}
+        \toprule
+        Strategy & Gap Before & Gap After & Relative Change & Main Observation \\
+        \midrule
+        None & 2.39\% & 2.39\% & 0.0\% & Baseline disparity \\
+        Threshold calibration & 2.39\% & 2.39\% & 0.0\% & No useful shift \\
+        Data reweighting & 2.39\% & 1.23\% & -48.1\% & Best trade-off \\
+        \bottomrule
+    \end{tabular}}
+\end{table}

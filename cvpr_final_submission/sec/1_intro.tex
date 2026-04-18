@@ -1,0 +1,15 @@
+\section{Introduction}
+Speaker verification systems decide whether two utterances belong to the same speaker. These systems are now used in authentication, access control, and forensic workflows, which makes both accuracy and fairness critical. A speaker verifier that performs unevenly across demographic groups can create asymmetric user burden and unequal error profiles in deployment.
+
+This paper studies inclusive speaker verification in a compact but fully reproducible project setting. We implement a modular pipeline that supports multiple feature extractors, multiple speaker embedding models, robustness analysis, fairness evaluation, and explainability. The work is motivated by two practical questions: first, whether fairness disparities are observable even in a lightweight academic implementation, and second, whether simple mitigation strategies can reduce those disparities without rewriting the full system.
+
+Our contributions are threefold. First, we provide a reproducible speaker verification pipeline covering feature extraction, model comparison, robustness testing, and fairness measurement. Second, we quantify demographic disparities on VoxCeleb1 verification trials and compare threshold calibration against data reweighting. Third, we use Integrated Gradients to analyze which acoustic regions contribute most strongly to speaker verification scores, linking model behavior to fairness analysis.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/fig1.png}
+    \caption{Project timeline and milestone structure used to organize the full speaker verification study.}
+    \label{fig:gantt}
+\end{figure}
+
+Figure~\ref{fig:gantt} summarizes the project execution timeline. Although the project was time-bounded, it produced a complete software artifact with tested modules, interpretable analysis outputs, and a submission-ready paper package.

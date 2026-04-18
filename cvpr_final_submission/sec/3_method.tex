@@ -1,0 +1,19 @@
+\section{Method}
+\subsection{Pipeline Overview}
+The system contains a main verification path plus three analysis branches: robustness, fairness, and explainability. Raw 16~kHz waveforms are converted to either 80-bin log-Mel filterbanks or 40-dimensional MFCCs with cepstral mean-variance normalization. These features are consumed by one of three embedding models: an i-vector style baseline, an x-vector TDNN, or an ECAPA-TDNN variant. Verification is performed using cosine similarity on normalized embeddings, with a PLDA-style back-end retained for batch evaluation.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.98\linewidth]{figures/fig2.png}
+    \caption{Overall comparison across models, fairness gaps, and mitigation outcomes.}
+    \label{fig:model_overview}
+\end{figure}
+
+\subsection{Fairness Measurement}
+We partition evaluation trials by gender and nationality using VoxCeleb1 metadata. For each subgroup, we compute equal error rate (EER) together with 95\% bootstrap confidence intervals using 500 resamples. The main fairness statistic is the gap between the highest and lowest subgroup EER within a partition. This makes the analysis easy to compare across models and mitigation settings.
+
+\subsection{Mitigation Strategies}
+We evaluate two primary interventions. Threshold calibration uses group-specific thresholds selected to equalize false positive rates near a target operating point. Data reweighting uses a weighted sampler to increase the training frequency of underrepresented speakers, especially female speakers, so that mini-batches become closer to balanced. We also implemented adversarial debiasing with a gradient reversal layer, but this component was not evaluated thoroughly enough to include in the main quantitative comparison.
+
+\subsection{Explainability}
+For explainability, we compute Integrated Gradients between a silence baseline and each input utterance pair. Attributions are aggregated over time and frequency to identify which Mel bins contribute most strongly to verification scores. This bridges model-level fairness measurements and signal-level behavior.

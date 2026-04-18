@@ -1,0 +1,6 @@
+\section{Related Work}
+Classical speaker verification systems relied on i-vectors and probabilistic back-ends~\cite{dehak2011front,kinnunen2010overview}. Deep speaker embeddings such as x-vectors~\cite{snyder2018xvectors} and ECAPA-TDNN~\cite{desplanques2020ecapa} have since become standard baselines because they improve discriminability and transfer well across verification tasks.
+
+Open-source toolkits such as SpeechBrain~\cite{ravanelli2021speechbrain} make it easier to prototype verification pipelines, but fairness remains a separate concern from raw verification accuracy. Work on algorithmic fairness in machine learning~\cite{hardt2016equality} provides criteria such as equalized odds, while analyses of speech technologies have highlighted demographic disparities in real-world systems~\cite{koenecke2020racial}. Our project connects these two lines of work by treating fairness as a first-class evaluation target in speaker verification.
+
+Attribution methods such as Integrated Gradients~\cite{sundararajan2017axiomatic} provide an additional lens on model behavior. Rather than reporting only group-level metrics, we use attribution maps to inspect which spectral regions contribute to same-speaker decisions, giving a more mechanistic interpretation of potential bias sources.
